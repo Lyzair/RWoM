@@ -8,192 +8,128 @@ namespace TorannMagic.ModCheck
 {
     public class Validate
     {
+        private static bool AnyActive(params string[] packageIds)
+        {
+            return packageIds.Any(id => ModsConfig.IsActive(id) || ModsConfig.IsActive(id + ModMetaData.SteamModPostfix));
+        }
+
+        private static bool AnyNamed(string name)
+        {
+            return LoadedModManager.RunningMods.Any(p => p.Name == name);
+        }
+
         public static class PrisonLabor
         {
+            private static readonly bool initialized = AnyActive("avius.prisonlabor");
+
             public static bool IsInitialized()
             {
-                bool initialized = false;
-                foreach (ModContentPack p in LoadedModManager.RunningMods)
-                {
-                    if (p.Name == "Prison Labor")
-                    {
-                        initialized = true;
-                    }
-                }
                 return initialized;
             }
         }
 
         public static class PrisonLaborOutdated
         {
+            private static readonly bool initialized = AnyNamed("Prison Labor 0.9 (Outdated)");
+
             public static bool IsInitialized()
             {
-                bool initialized = false;                
-                foreach (ModContentPack p in LoadedModManager.RunningMods)
-                {
-                    if (p.Name == "Prison Labor 0.9 (Outdated)")
-                    {
-                        initialized = true;
-                    }
-                }
                 return initialized;
             }
         }
 
         public static class RimOfMadness_Vampires
         {
+            private static readonly bool initialized = AnyActive("rimofmadness.vampires", "zal.romvampires") || AnyNamed("Rim of Madness - Vampires");
+
             public static bool IsInitialized()
             {
-                bool initialized = false;
-                foreach (ModContentPack p in LoadedModManager.RunningMods)
-                {
-                    if (p.Name == "Rim of Madness - Vampires")
-                    {
-                        initialized = true;
-                    }
-                }
                 return initialized;
             }
         }
 
         public static class ChildrenSchoolLearning
         {
+            private static readonly bool initialized = AnyNamed("Children, school and learning");
+
             public static bool IsInitialized()
             {
-                bool initialized = false;               
-                foreach (ModContentPack p in LoadedModManager.RunningMods)
-                {
-                    if (p.Name == "Children, school and learning")
-                    {
-                        initialized = true;
-                    }
-                }
                 return initialized;
             }
         }
 
         public static class AlienHumanoidRaces
         {
+            private static readonly bool initialized = AnyActive("erdelf.humanoidalienraces");
+
             public static bool IsInitialized()
             {
-                bool initialized = false;
-                foreach (ModContentPack p in LoadedModManager.RunningMods)
-                {
-                    if (p.Name == "Humanoid Alien Races 2.0")
-                    {
-                        initialized = true;
-                    }
-                }
                 return initialized;
             }
         }
 
         public static class GiddyUp
         {
+            private static readonly bool core = AnyActive("owlchemist.giddyup", "memegoddess.giddyup");
+            private static readonly bool battleMounts = AnyActive("roolo.giddyupbattlemounts");
 
             public static bool Core_IsInitialized()
             {
-                bool initialized = false;
-                foreach (ModContentPack p in LoadedModManager.RunningMods)
-                {
-                    if (p.Name == "Giddy-up! Core")
-                    {
-                        initialized = true;
-                    }
-                }
-                return initialized;
+                return core;
             }
 
             public static bool BM_IsInitialized()
             {
-                bool initialized = false;
-                foreach (ModContentPack p in LoadedModManager.RunningMods)
-                {
-                    if (p.Name == "Giddy-up! Battle Mounts")
-                    {
-                        initialized = true;
-                    }
-                }
-                return initialized;
+                return battleMounts;
             }
         }
 
         public static class SRTS_Expanded
         {
+            private static readonly bool initialized = AnyActive("smashphil.srtsexpanded", "smashphil.neceros.srtsexpanded");
+
             public static bool IsInitialized()
             {
-                bool initialized = false;
-                foreach (ModContentPack p in LoadedModManager.RunningMods)
-                {
-                    if (p.Name == "SRTS Expanded")
-                    {
-                        initialized = true;
-                    }
-                }
                 return initialized;
             }
         }
 
         public static class DualWield
         {
+            private static readonly bool initialized = AnyActive("roolo.dualwield", "memegoddess.dualwield");
+
             public static bool IsInitialized()
             {
-                bool initialized = false;
-                foreach (ModContentPack p in LoadedModManager.RunningMods)
-                {
-                    if (p.Name == "Dual Wield")
-                    {
-                        initialized = true;
-                    }
-                }
                 return initialized;
             }
         }
 
         public static class SimpleSidearms
         {
+            private static readonly bool initialized = AnyActive("petetimessix.simplesidearms");
+
             public static bool IsInitialized()
             {
-                bool initialized = false;
-                foreach (ModContentPack p in LoadedModManager.RunningMods)
-                {
-                    if (p.Name == "Simple sidearms")
-                    {
-                        initialized = true;
-                    }
-                }
                 return initialized;
             }
         }
 
         public static class SOS2
         {
+            private static readonly bool initialized = AnyActive("kentington.saveourship2");
+
             public static bool IsInitialized()
             {
-                bool initialized = false;
-                foreach (ModContentPack p in LoadedModManager.RunningMods)
-                {
-                    if (p.Name == "Save Our Ship 2")
-                    {
-                        initialized = true;
-                    }
-                }
                 return initialized;
             }
         }
 
         public static class NoJobAuthors
         {
+            private static readonly bool initialized = AnyActive("doug.nojobauthors");
+
             public static bool IsInitialized()
             {
-                bool initialized = false;
-                foreach (ModContentPack p in LoadedModManager.RunningMods)
-                {
-                    if (p.Name == "No Job Authors")
-                    {
-                        initialized = true;
-                    }
-                }
                 return initialized;
             }
         }
