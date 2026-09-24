@@ -62,7 +62,7 @@ namespace TorannMagic
                         var mineable = isBuilding as Mineable;
                         if (mineable != null)
                         {
-                            Area spriteArea = TM_Calc.GetSpriteArea();
+                            Area spriteArea = TM_Calc.GetSpriteArea(this.CasterPawn.Map);
                             if(spriteArea != null && spriteArea.ActiveCells != null && spriteArea.ActiveCells.Contains(this.currentTarget.Cell))
                             {
                                 comp.earthSpritesInArea = true;
@@ -83,7 +83,7 @@ namespace TorannMagic
                     else if (terrain != null && (terrain.defName == "MarshyTerrain" || terrain.defName == "Mud" || terrain.defName == "Marsh" || terrain.defName == "WaterShallow" || terrain.defName == "Ice" ||
                         terrain.defName == "Sand" || terrain.defName == "Gravel" || terrain.defName == "Soil" || terrain.defName == "MossyTerrain" || terrain.defName == "SoftSand"))
                     {
-                        Area spriteArea = TM_Calc.GetSpriteArea();
+                        Area spriteArea = TM_Calc.GetSpriteArea(this.CasterPawn.Map);
                         if (spriteArea != null && spriteArea.ActiveCells != null && spriteArea.ActiveCells.Contains(this.currentTarget.Cell))
                         {
                             comp.earthSpritesInArea = true;
