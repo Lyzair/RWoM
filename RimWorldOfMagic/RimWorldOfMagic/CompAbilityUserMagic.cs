@@ -5163,7 +5163,7 @@ namespace TorannMagic
                         {
                             IntVec3 intVec = spriteAreaCells[i];
                             newMineSpot = intVec.GetFirstBuilding(this.earthSpriteMap);
-                            if (newMineSpot != null && !intVec.Fogged(earthSpriteMap) && TM_Calc.GetSpriteArea() != null && TM_Calc.GetSpriteArea().ActiveCells.Contains(intVec))
+                            if (newMineSpot != null && !intVec.Fogged(earthSpriteMap) && TM_Calc.GetSpriteArea(this.earthSpriteMap) != null && TM_Calc.GetSpriteArea(this.earthSpriteMap).ActiveCells.Contains(intVec))
                             {
                                 mineable = newMineSpot as Mineable;
                                 if (mineable != null)
@@ -5278,7 +5278,7 @@ namespace TorannMagic
                                 {
                                     Building terrainHasBuilding = null;
                                     terrainHasBuilding = intVec.GetFirstBuilding(this.earthSpriteMap);
-                                    if (TM_Calc.GetSpriteArea() != null && TM_Calc.GetSpriteArea().ActiveCells.Contains(intVec)) //dont transform terrain underneath buildings
+                                    if (TM_Calc.GetSpriteArea(this.earthSpriteMap) != null && TM_Calc.GetSpriteArea(this.earthSpriteMap).ActiveCells.Contains(intVec)) //dont transform terrain underneath buildings
                                     {
                                         //Log.Message("assigning");
                                         this.earthSprites = intVec;
