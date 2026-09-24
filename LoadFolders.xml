@@ -28,5 +28,6 @@
   <v1.6>
     <li>/</li>
 	<li>v1.6</li>
+	<li IfModActive="UnlimitedHugs.HugsLib">v1.6/HugsLib</li>
   </v1.6>
 </loadFolders>
