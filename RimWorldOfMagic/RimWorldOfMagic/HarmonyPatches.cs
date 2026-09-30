@@ -29,6 +29,26 @@ namespace TorannMagic
     //    static HarmonyPatches()
     //    {
 
+    [StaticConstructorOnStartup]
+    public static class TorannMagicAttributePatches
+    {
+        static TorannMagicAttributePatches()
+        {
+            var harmony = new Harmony("Torann.ARimworldOfMagic");
+            foreach (Type type in AccessTools.GetTypesFromAssembly(typeof(TorannMagicMod).Assembly))
+            {
+                try
+                {
+                    harmony.CreateClassProcessor(type).Patch();
+                }
+                catch (Exception e)
+                {
+                    Log.Error("[RWoM] Failed to apply Harmony patches of " + type.FullName + ": " + e);
+                }
+            }
+        }
+    }
+
     //*notes, replacing HarmonyPatches with TorannMagicMod
     public class TorannMagicMod : Mod
     {
