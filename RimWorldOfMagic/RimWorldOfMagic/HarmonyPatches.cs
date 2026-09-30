@@ -37,6 +37,11 @@ namespace TorannMagic
             var harmony = new Harmony("Torann.ARimworldOfMagic");
             foreach (Type type in AccessTools.GetTypesFromAssembly(typeof(TorannMagicMod).Assembly))
             {
+                if (!type.IsDefined(typeof(HarmonyAttribute), false))
+                {
+                    continue;
+                }
+
                 try
                 {
                     harmony.CreateClassProcessor(type).Patch();
