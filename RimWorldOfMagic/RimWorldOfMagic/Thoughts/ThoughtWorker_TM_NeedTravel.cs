@@ -20,7 +20,7 @@ namespace TorannMagic.Thoughts
                         case TravelCategory.Adventuring:
                             return ThoughtState.ActiveAtStage(1);
                         default:
-                            throw new NotImplementedException();
+                            return ThoughtState.Inactive;
                     }
                 }
             }
