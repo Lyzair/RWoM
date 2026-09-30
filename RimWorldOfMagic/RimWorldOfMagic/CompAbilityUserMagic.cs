@@ -197,29 +197,29 @@ namespace TorannMagic
         private bool initializedIsMagicUser;
         private bool isMagicUser;  // Cached version
 
-        private static HashSet<ushort> magicTraitIndexes = new HashSet<ushort>()
+        private static HashSet<TraitDef> magicTraitDefs = new HashSet<TraitDef>()
         {
-            TorannMagicDefOf.Enchanter.index,
-            TorannMagicDefOf.BloodMage.index,
-            TorannMagicDefOf.Technomancer.index,
-            TorannMagicDefOf.Geomancer.index,
-            TorannMagicDefOf.Warlock.index,
-            TorannMagicDefOf.Succubus.index,
-            TorannMagicDefOf.Faceless.index,
-            TorannMagicDefOf.InnerFire.index,
-            TorannMagicDefOf.HeartOfFrost.index,
-            TorannMagicDefOf.StormBorn.index,
-            TorannMagicDefOf.Arcanist.index,
-            TorannMagicDefOf.Paladin.index,
-            TorannMagicDefOf.Summoner.index,
-            TorannMagicDefOf.Druid.index,
-            TorannMagicDefOf.Necromancer.index,
-            TorannMagicDefOf.Lich.index,
-            TorannMagicDefOf.Priest.index,
-            TorannMagicDefOf.TM_Bard.index,
-            TorannMagicDefOf.Chronomancer.index,
-            TorannMagicDefOf.ChaosMage.index,
-            TorannMagicDefOf.TM_Wanderer.index
+            TorannMagicDefOf.Enchanter,
+            TorannMagicDefOf.BloodMage,
+            TorannMagicDefOf.Technomancer,
+            TorannMagicDefOf.Geomancer,
+            TorannMagicDefOf.Warlock,
+            TorannMagicDefOf.Succubus,
+            TorannMagicDefOf.Faceless,
+            TorannMagicDefOf.InnerFire,
+            TorannMagicDefOf.HeartOfFrost,
+            TorannMagicDefOf.StormBorn,
+            TorannMagicDefOf.Arcanist,
+            TorannMagicDefOf.Paladin,
+            TorannMagicDefOf.Summoner,
+            TorannMagicDefOf.Druid,
+            TorannMagicDefOf.Necromancer,
+            TorannMagicDefOf.Lich,
+            TorannMagicDefOf.Priest,
+            TorannMagicDefOf.TM_Bard,
+            TorannMagicDefOf.Chronomancer,
+            TorannMagicDefOf.ChaosMage,
+            TorannMagicDefOf.TM_Wanderer
         };
 
         public class ChainedMagicAbility
@@ -961,7 +961,7 @@ namespace TorannMagic
             // If any traits are in our generated set of magic traits, we are magic.
             for (int i = Pawn.story.traits.allTraits.Count - 1; i >= 0; i--)
             {
-                if (magicTraitIndexes.Contains(Pawn.story.traits.allTraits[i].def.index))
+                if (magicTraitDefs.Contains(Pawn.story.traits.allTraits[i].def))
                     return this.isMagicUser = true;
             }
             if (AdvancedClasses.Count > 0 || TM_Calc.IsWanderer(Pawn)) return this.isMagicUser = true;
@@ -6783,7 +6783,7 @@ namespace TorannMagic
                     this.customIndex = index;
                     LoadCustomClassAbilities(this.customClass);                    
                 }                
-                else
+                else if (this.MagicData != null)
                 {
                     bool flagCM = abilityUser.story.traits.HasTrait(TorannMagicDefOf.ChaosMage);
                     bool flag40 = abilityUser.story.traits.HasTrait(TorannMagicDefOf.InnerFire) || flagCM;

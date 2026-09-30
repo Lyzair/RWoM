@@ -131,19 +131,19 @@ namespace TorannMagic
         private bool initializedIsMightUser;
         private bool isMightUser;  // Cached version
 
-        private static HashSet<ushort> mightTraitIndexes = new HashSet<ushort>()
+        private static HashSet<TraitDef> mightTraitDefs = new HashSet<TraitDef>()
         {
-            TorannMagicDefOf.TM_Monk.index,
-            TorannMagicDefOf.DeathKnight.index,
-            TorannMagicDefOf.TM_Psionic.index,
-            TorannMagicDefOf.Gladiator.index,
-            TorannMagicDefOf.TM_Sniper.index,
-            TorannMagicDefOf.Bladedancer.index,
-            TorannMagicDefOf.Ranger.index,
-            TorannMagicDefOf.Faceless.index,
-            TorannMagicDefOf.TM_Commander.index,
-            TorannMagicDefOf.TM_SuperSoldier.index,
-            TorannMagicDefOf.TM_Wayfarer.index
+            TorannMagicDefOf.TM_Monk,
+            TorannMagicDefOf.DeathKnight,
+            TorannMagicDefOf.TM_Psionic,
+            TorannMagicDefOf.Gladiator,
+            TorannMagicDefOf.TM_Sniper,
+            TorannMagicDefOf.Bladedancer,
+            TorannMagicDefOf.Ranger,
+            TorannMagicDefOf.Faceless,
+            TorannMagicDefOf.TM_Commander,
+            TorannMagicDefOf.TM_SuperSoldier,
+            TorannMagicDefOf.TM_Wayfarer
         };
 
         public class ChainedMightAbility
@@ -631,7 +631,7 @@ namespace TorannMagic
             }
             for (int i = pawn.story.traits.allTraits.Count - 1; i >= 0; i--)
             {
-                if (mightTraitIndexes.Contains(Pawn.story.traits.allTraits[i].def.index)) return this.isMightUser = true;
+                if (mightTraitDefs.Contains(Pawn.story.traits.allTraits[i].def)) return this.isMightUser = true;
             }
             if (AdvancedClasses.Count > 0 || TM_Calc.IsWayfarer(pawn)) return this.isMightUser = true;
             if (TM_Calc.HasAdvancedClass(pawn))
@@ -4566,7 +4566,7 @@ namespace TorannMagic
 
                     LoadCustomClassAbilities(this.customClass);                    
                 }
-                else
+                else if (this.MightData != null)
                 {
                     bool flag40 = abilityUser.story.traits.HasTrait(TorannMagicDefOf.Gladiator);
                     if (flag40)
