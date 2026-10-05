@@ -31,7 +31,6 @@ namespace TorannMagic
         public override void ExposeData()
         {
             base.ExposeData();
-            Scribe_Collections.Look<Pawn>(ref this.touchingPawns, "testees", LookMode.Reference, new object[0]);
             Scribe_Values.Look<bool>(ref this.triggered, "triggered", false, false);
             Scribe_Values.Look<bool>(ref this.rearming, "rearming", false, false);
             Scribe_Values.Look<bool>(ref this.destroyAfterUse, "destroyAfterUse", false, false);
