@@ -101,7 +101,7 @@ namespace TorannMagic
             Scribe_Values.Look<float>(ref this.rocketManaCost, "rocketManaCost", 0.05f, false);
             Scribe_Values.Look<float>(ref this.mortarManaCost, "mortarManaCost", 0.1f, false);
             Scribe_Values.Look(ref burstActivated, "burstActivated", false);
-            Scribe_Values.Look<Pawn>(ref this.manPawn, "manPawn");
+            Scribe_References.Look<Pawn>(ref this.manPawn, "manPawn");
             Scribe_Values.Look<IntVec3>(ref this.iCell, "iCell");
             Scribe_Values.Look<int>(ref this.age, "age", 0);
             Scribe_Values.Look<int>(ref this.duration, "duration", 3600);
@@ -116,7 +116,12 @@ namespace TorannMagic
             {
                 if (!initialized)
                 {
-                    comp = manPawn.GetCompAbilityUserMagic();
+                    comp = manPawn?.GetCompAbilityUserMagic();
+                    if (comp?.MagicData == null)
+                    {
+                        Destroy();
+                        return;
+                    }
                     this.verVal = comp.MagicData.MagicPowerSkill_TechnoTurret.FirstOrDefault((MagicPowerSkill x) => x.label == "TM_TechnoTurret_ver").level;
                     this.pwrVal = comp.MagicData.MagicPowerSkill_TechnoTurret.FirstOrDefault((MagicPowerSkill x) => x.label == "TM_TechnoTurret_pwr").level;
                     this.effVal = comp.MagicData.MagicPowerSkill_TechnoTurret.FirstOrDefault((MagicPowerSkill x) => x.label == "TM_TechnoTurret_eff").level;
