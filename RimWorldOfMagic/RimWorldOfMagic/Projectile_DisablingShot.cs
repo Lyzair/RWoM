@@ -1,6 +1,5 @@
 ﻿using RimWorld;
 using Verse;
-using System;
 using AbilityUser;
 using System.Linq;
 using System.Collections.Generic;
@@ -47,10 +46,9 @@ namespace TorannMagic
                     int dmg = (this.def.projectile.GetDamageAmount(1, null));
                     if (victim.RaceProps.IsFlesh)
                     {
-                        System.Random rnd = new System.Random();
                         if (verVal > 0 && victim.needs.food != null)
                         {
-                            int randomTranqSev = GenMath.RoundRandom(rnd.Next((int)(verVal * .5f * str.level), (int)((verVal + .5f * str.level) * 3)));
+                            int randomTranqSev = Verse.Rand.Range((int)(verVal * .5f * str.level), (int)((verVal + .5f * str.level) * 3));
                             LegShot(victim, randomTranqSev, TMDamageDefOf.DamageDefOf.TM_Tranquilizer);
                         }
                         else
@@ -68,7 +66,7 @@ namespace TorannMagic
                     Log.Message("No valid target for Disabling Shot");
                 }
             }
-            catch(NullReferenceException ex)
+            catch(System.NullReferenceException ex)
             {
 
             }

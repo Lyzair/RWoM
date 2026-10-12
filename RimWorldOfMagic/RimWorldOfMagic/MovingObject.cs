@@ -194,9 +194,7 @@ namespace TorannMagic
                                 CompAbilityUserMight comp = caster.GetCompAbilityUserMight();
                                 MightPowerSkill ver = comp.MightData.MightPowerSkill_Whirlwind.FirstOrDefault((MightPowerSkill x) => x.label == "TM_Whirlwind_ver");
                                 DamageInfo dinfo2 = new DamageInfo(TMDamageDefOf.DamageDefOf.TM_Whirlwind, weaponDmg, 0, (float)-1, caster, null, null, DamageInfo.SourceCategory.ThingOrUnknown);
-                                System.Random random = new System.Random();
-                                int rnd = GenMath.RoundRandom(random.Next(0, 100));
-                                if (rnd < (ver.level * 5))
+                                if (Verse.Rand.Range(0, 100) < (ver.level * 5))
                                 {
                                     cleaveVictim.TakeDamage(dinfo2);
                                     FleckMaker.ThrowMicroSparks(cleaveVictim.Position.ToVector3(), map);
