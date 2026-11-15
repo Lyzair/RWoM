@@ -8,6 +8,8 @@ namespace TorannMagic.Utils
 {
     public static class LinqExtensions
     {
+#if !NET6_0_OR_GREATER
+        // .NET 6+ ships the same System.Linq.Enumerable.DistinctBy (first element per key); two would be ambiguous.
         public static IEnumerable<TSource> DistinctBy<TSource, TKey>(
             this IEnumerable<TSource> source,
             Func<TSource, TKey> keySelector
@@ -23,6 +25,7 @@ namespace TorannMagic.Utils
                 yield return element;
             }
         }
+#endif
 
         public static IEnumerable<TSource> DistinctBy<TSource, TKey>(
             this IEnumerable<TSource> source,

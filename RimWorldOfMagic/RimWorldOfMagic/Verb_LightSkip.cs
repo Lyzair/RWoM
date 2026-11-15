@@ -46,7 +46,7 @@ namespace TorannMagic
             else
             {
                 Messages.Message("TM_CannotCastUnderRoof".Translate(pawn.LabelShort, Ability.Def.label), MessageTypeDefOf.NegativeEvent);
-                MoteMaker.ThrowText(pawn.DrawPos, pawn.Map, "Light Skip: " + StringsToTranslate.AU_CastFailure, -1f);
+                MoteMaker.ThrowText(pawn.DrawPos, pawn.Map, "Light Skip: " + "AU_CastFailure".Translate().ToString(), -1f);
             }
             return result;
         }

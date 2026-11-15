@@ -2043,6 +2043,10 @@ namespace TorannMagic
                 return default(T);
             }
 
+#if NET5_0_OR_GREATER
+            // BinaryFormatter is gone from .NET 9+; nothing calls Clone (its uses are commented out).
+            throw new NotSupportedException("TM_Calc.Clone needs BinaryFormatter, which this runtime does not have");
+#else
             IFormatter formatter = new BinaryFormatter();
             Stream stream = new MemoryStream();
             using (stream)
@@ -2051,6 +2055,7 @@ namespace TorannMagic
                 stream.Seek(0, SeekOrigin.Begin);
                 return (T)formatter.Deserialize(stream);
             }
+#endif
         }
 
         //Rand.Chance(((ModOptions.Settings.Instance.baseFighterChance * 6) + (ModOptions.Settings.Instance.baseMageChance * 6) + (8 * ModOptions.Settings.Instance.advFighterChance) + (16 * ModOptions.Settings.Instance.advMageChance)) / (allTraits.Count))
