@@ -2241,7 +2241,7 @@ namespace TorannMagic
         [HarmonyPatch(typeof(WeatherWorker), "WeatherTick", null)]
         public class WeatherWorker_Patch
         {
-            public static void Postfix(WeatherManager __instance, Map map)
+            public static void Postfix(Map map)
             {
                 if (map.weatherManager.curWeather == TorannMagicDefOf.TM_HealingRainWD)
                 {
@@ -2537,7 +2537,7 @@ namespace TorannMagic
         public static class CostToMove_Caravan_Patch
         {
             [HarmonyPostfix]
-            public static void CostToMove_Caravan_Postfix(Caravan_PathFollower __instance, Caravan caravan, PlanetLayer start, PlanetTile end, ref int __result, int? ticksAbs = default(int?))
+            public static void CostToMove_Caravan_Postfix(Caravan caravan, PlanetTile start, PlanetTile end, ref int __result, int? ticksAbs = default(int?))
             {
                 if (caravan != null)
                 {
