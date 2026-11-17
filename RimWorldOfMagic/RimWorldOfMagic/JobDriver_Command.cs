@@ -30,6 +30,17 @@ namespace TorannMagic
             return false;
         }
 
+        public override void Notify_Starting()
+        {
+            base.Notify_Starting();
+            Hediff aura = pawn.health?.hediffSet?.GetFirstHediffOfDef(TorannMagicDefOf.TM_CommanderAuraHD);
+            HediffComp_CommanderAura hdComp = aura?.TryGetComp<HediffComp_CommanderAura>();
+            if (hdComp != null)
+            {
+                hdComp.nextSpeechTick = Find.TickManager.TicksGame + (Rand.Range(12000, 15000) - (1200 * hdComp.pwrVal));
+            }
+        }
+
         protected override IEnumerable<Toil> MakeNewToils()
         {
             Pawn mentalPawn = TargetA.Thing as Pawn;

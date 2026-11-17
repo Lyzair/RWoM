@@ -43,13 +43,10 @@ namespace TorannMagic
                     {
                         if (pawn2.InMentalState && (pawn.Position - pawn2.Position).LengthHorizontal < 50f && !GenAI.EnemyIsNear(pawn2, 20f))
                         {
-                            hdComp.nextSpeechTick = Find.TickManager.TicksGame + 100;
+                            // No state changes here: float menus and other interface code call HasJobOnThing too.
+                            // The speech cooldown starts with the job (JobDriver_Command.Notify_Starting).
                             LocalTargetInfo target = pawn2;
-                            if (pawn.CanReserveAndReach(target, PathEndMode.Touch, Danger.Deadly, 1, -1, null, true))
-                            {
-                                hdComp.nextSpeechTick = Find.TickManager.TicksGame + (Rand.Range(12000, 15000) - (1200 * hdComp.pwrVal));
-                                return true;
-                            }                            
+                            return pawn.CanReserveAndReach(target, PathEndMode.Touch, Danger.Deadly, 1, -1, null, true);
                         }
                     }
                 }
